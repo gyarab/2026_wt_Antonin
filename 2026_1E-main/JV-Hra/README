@@ -1,0 +1,33 @@
+Osmisměrka
+Autor: David Antonín
+1. Herní logika
+Hráčovým cílem je najít všechna náhodně vygenerovaná slova ukrytá v mřížce písmen.
+- Co je na začátku na herní ploše: Mřížka s náhodně rozmístěnými písmeny a seznam slov, která má hráč najít.
+- Co hráč dělá: Označuje písmena tažením myši nebo prstem na dotykovém displeji.
+- Co se stane po jeho akci: Pokud označená písmena tvoří hledané slovo, slovo se označí jako nalezené a zvýrazní se v mřížce i seznamu.
+- Co se počítá: Počet nalezených slov a čas potřebný k dokončení hry.
+- Kdy hra končí: Po nalezení všech slov se zobrazí vítězná obrazovka a spustí se animace konfet.
+- Co udělá tlačítko Nová hra: Vygeneruje novou osmisměrku s náhodně vybranými slovy a novým rozmístěním písmen.
+2. Uživatelské rozhraní
+Stránka obsahuje herní nadpis, samotnou osmisměrku, seznam hledaných slov, ukazatel postupu, časomíru a tlačítko pro spuštění nové hry. Součástí stránky jsou také stručná pravidla hry.
+- Desktop: Herní plocha je umístěna vedle seznamu hledaných slov. Rozhraní využívá širší rozložení obrazovky.
+- Mobil: Herní plocha a seznam slov jsou umístěny pod sebou. Velikost písmen a ovládacích prvků se přizpůsobuje menšímu displeji. Hra podporuje dotykové ovládání.
+Wireframe – desktop
+Rozložení odpovídá široké verzi herní stránky – mřížka a seznam slov vedle sebe.
+Wireframe – mobil
+Rozložení je přizpůsobeno úzkému displeji – jednotlivé části jsou pod sebou.
+3. Assets
+Soubor	Co to je	Zdroj
+–	Herní mřížka s písmeny	Generováno JavaScriptem
+–	Zvýraznění nalezených slov	CSS
+–	Animace konfet	JavaScript / Canvas
+–	Ikony a grafické prvky	Bootstrap
+
+4. Zdroje
+- Návody, kód:
+- Bootstrap – rozložení stránky a stylování.
+- MDN Web Docs – JavaScript, CSS a Web API.
+- JavaScript – herní logika a náhodné generování slov.
+- localStorage – ukládání herního postupu v prohlížeči.
+- AI nástroje:
+- ChatGPT (OpenAI) – návrh herní logiky, generování a úprava JavaScriptu, tvorba CSS, responzivní design a ladění kódu.
