@@ -1,7 +1,4 @@
 Osmisměrka😝
-Autor: David Antonín
-1. Herní logika
-Hráčovým cílem je najít všechna náhodně vygenerovaná slova ukrytá v mřížce písmen.
 
 ### Co je na začátku na herní ploše
 - Mřížka s náhodně rozmístěnými písmeny.
