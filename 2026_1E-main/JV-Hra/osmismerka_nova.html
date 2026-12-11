@@ -1,57 +1,14 @@
 <!doctype html>
 <html lang="cs">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Osmisměrka</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    :root{font-family:system-ui,sans-serif;color:#202345;background:#f4f5fb;--purple:#5836c9}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;color:#202345;background:radial-gradient(at 5% 8%,#c9ddff,transparent 34%),radial-gradient(at 92% 10%,#ffd1e1,transparent 32%),radial-gradient(at 50% 95%,#d2f7e9,transparent 36%),#f5f2ff}
-    button{font:inherit}.app{max-width:960px}
-    .game{border:1px solid #c9c4ef;border-radius:18px;background:linear-gradient(135deg,#fff8e9,#f7f0ff 52%,#effaff);box-shadow:0 16px 50px #45318d20}
-    .game-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);gap:24px}
-    h1{margin:0;color:#34206f;font-size:clamp(25px,5vw,36px)}h2{margin:0 0 14px;color:#42228c;font-size:20px}
-    .top{display:flex;gap:8px}.score{padding:9px 13px;border:1px solid #c8b7f4;border-radius:12px;background:#e8ddff;color:#381c88;font-size:15px;font-weight:800}
-    #timer{border-color:#f1ce7b;background:#fff0bd;color:#713d00}
-    .board-wrap{padding:10px;border:1px solid #c8d7ff;border-radius:14px;background:linear-gradient(135deg,#e1efff,#eee4ff)}
-    #board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:560px;margin:auto;touch-action:none;user-select:none}
-    .cell{aspect-ratio:1;min-width:0;padding:0;border:1px solid #c9d2ec;border-radius:7px;background:#fff;color:#252d50;font-weight:800;font-size:clamp(12px,2.7vw,18px);cursor:pointer}
-    .cell:nth-child(4n+1){background:#fff0d6}.cell:nth-child(4n+2){background:#e8f7ff}.cell:nth-child(4n+3){background:#f4eaff}
-    .cell.selected{border-color:#5836c9;background:#d8c8ff;color:#351586}
-    .cell.found{border-color:#42a976;background:#baf1d4;color:#075b36}
-    .words{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px}
-    .word{padding:9px 12px;border:1px solid #c8b7f4;border-radius:9px;background:#eee4ff;color:#3a2182;font-weight:750}
-    .word:nth-child(3n+2){border-color:#f2cc7d;background:#fff0c8;color:#704300}
-    .word:nth-child(3n){border-color:#8fd7b2;background:#dcf8e9;color:#075b36}
-    .word.done{border-color:#238653;background:#aeecc8;color:#064b2c;text-decoration:line-through}
-    .actions{margin-top:14px}.message{min-height:24px;color:#381c88;font-weight:800}
-    .actions .btn{border:2px solid #3c218f!important;border-radius:10px;background:#5836c9!important;color:#fff!important;font-weight:800}
-    .actions .btn:hover{border-color:#26105f!important;background:#40209f!important}
-    #success{display:none;margin-top:14px;padding:16px;border:2px solid #42a976;border-radius:12px;background:#c9f5da;color:#075b36;font-weight:800}
-    #success.show{display:block}.footer{margin-top:18px;text-align:center;color:#5141d2;font-weight:700}
-    #confetti{position:fixed;inset:0;z-index:10;width:100%;height:100%;pointer-events:none}
-    @media(max-width:700px){
-      .app{padding-top:16px!important;padding-bottom:16px!important}
-      .game{padding:14px!important}
-      .game-layout{grid-template-columns:minmax(0,1fr);gap:20px}
-      .board-wrap{padding:7px}
-      #board{width:100%;gap:3px}
-      .cell{border-radius:4px;font-size:clamp(11px,4vw,16px)}
-      .words{gap:7px}
-      .word{padding:8px 10px}
-    }
-    @media(max-width:380px){
-      .app{padding-right:8px!important;padding-left:8px!important}
-      header{flex-wrap:wrap}
-      h1{font-size:25px}
-      .score{padding:7px 9px;font-size:14px}
-      .game{padding:11px!important}
-      .actions{gap:6px!important}
-      .actions .btn{padding:8px 10px}
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <canvas id="confetti" aria-hidden="true"></canvas>
   <main class="container app py-4">
@@ -64,138 +21,25 @@
     </header>
     <section class="card game p-3 p-md-4">
       <div class="game-layout">
-      <div>
-        <div class="board-wrap"><div id="board" aria-label="Hrací pole"></div></div>
-        <div class="actions d-flex align-items-center justify-content-between gap-2">
-          <span class="message" id="message" aria-live="polite">Najdi slova!</span>
-          <button class="btn btn-primary" id="newGame" type="button">Nová hra</button>
+        <div>
+          <div class="board-wrap">
+            <div id="board" aria-label="Hrací pole"></div>
+          </div>
+          <div class="actions d-flex align-items-center justify-content-between gap-2">
+            <span class="message" id="message" aria-live="polite">Najdi slova!</span>
+            <button class="btn btn-primary" id="newGame" type="button">Nová hra</button>
+          </div>
+          <div id="success">🎉 Skvělá práce! Všechna slova jsou nalezena.</div>
         </div>
-        <div id="success">🎉 Skvělá práce! Všechna slova jsou nalezena.</div>
-      </div>
-      <aside>
-        <h2>Najdi slova</h2>
-        <div class="words" id="words"></div>
-      </aside>
+        <aside>
+          <h2>Najdi slova</h2>
+          <div class="words" id="words"></div>
+        </aside>
       </div>
     </section>
     <div class="footer">Najdi slova vodorovně, svisle nebo šikmo.</div>
   </main>
-  <script>
-    const SIZE=10,WORD_COUNT=8,STORAGE_KEY='osmismerka-hra';
-    const BANK='JABLKO KNIHA SLUNCE MOST LES VLAK KOCKA HVEZDA SKOLA DUM STROM REKA HORA MESTO AUTO KLIC OKNO DVERE ZVIRE MOTYL PTACEK RYBA KUN LEV MEDVED ZEBRA TIGR BANAN HRUSKA POMERANC CITRON MRKEV CHLEB MLIKO VODA CAJ KAVA CUKROVI MICEK KOSTKA LETADLO LODKA VESMIR PLANETA ZAHRADA KYTARA'.split(' ');
-    const DIRECTIONS=[[0,1],[1,0],[1,1],[1,-1],[-1,0],[0,-1],[-1,-1],[-1,1]];
-    const $=selector=>document.querySelector(selector),board=$('#board');
-    let words=[],grid=[],placements={},found=new Set(),start=null,selected=[],dragging=false,startedAt=null,elapsed=0,timerId=null,won=false;
-    const random=max=>Math.floor(Math.random()*max),key=(r,c)=>`${r},${c}`;
-    const time=seconds=>`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;
-
-    function canPlace(word,r,c,dr,dc){
-      for(let i=0;i<word.length;i++){const y=r+i*dr,x=c+i*dc;if(y<0||y>=SIZE||x<0||x>=SIZE||(grid[y][x]&&grid[y][x]!==word[i]))return false}
-      return true;
-    }
-    function createGrid(){
-      for(let generation=0;generation<200;generation++){
-        grid=Array.from({length:SIZE},()=>Array(SIZE).fill(''));placements={};
-        for(const word of [...words].sort((a,b)=>b.length-a.length)){
-          let placed=false;
-          for(let attempt=0;attempt<500&&!placed;attempt++){
-            const[dr,dc]=DIRECTIONS[random(DIRECTIONS.length)],r=random(SIZE),c=random(SIZE);
-            if(!canPlace(word,r,c,dr,dc))continue;
-            placements[word]=[];
-            for(let i=0;i<word.length;i++){const y=r+i*dr,x=c+i*dc;grid[y][x]=word[i];placements[word].push(key(y,x))}
-            placed=true;
-          }
-          if(!placed)break;
-        }
-        if(Object.keys(placements).length===words.length)break;
-      }
-      if(Object.keys(placements).length!==words.length)throw new Error('Slova se nepodařilo rozmístit.');
-      grid=grid.map(row=>row.map(letter=>letter||String.fromCharCode(65+random(26))));
-    }
-    function render(){
-      board.innerHTML='';
-      grid.forEach((row,r)=>row.forEach((letter,c)=>{
-        const cell=document.createElement('button');cell.type='button';cell.className='cell';cell.textContent=letter;
-        cell.dataset.row=r;cell.dataset.col=c;board.appendChild(cell);
-      }));
-      $('#words').innerHTML='';
-      words.forEach(word=>{const item=document.createElement('span');item.className='word';item.id=`word-${word}`;item.textContent=word;$('#words').appendChild(item)});
-      update();
-    }
-    function update(){
-      $('#progress').textContent=`${found.size} / ${words.length}`;
-      found.forEach(word=>placements[word]?.forEach(k=>{const[r,c]=k.split(',').map(Number);board.children[r*SIZE+c]?.classList.add('found')}));
-    }
-    function lineTo(end){
-      const r0=+start.dataset.row,c0=+start.dataset.col,r1=+end.dataset.row,c1=+end.dataset.col,dy=r1-r0,dx=c1-c0;
-      if(dy&&dx&&Math.abs(dy)!==Math.abs(dx))return [];
-      const steps=Math.max(Math.abs(dy),Math.abs(dx)),line=[];
-      for(let i=0;i<=steps;i++)line.push(board.children[(r0+Math.sign(dy)*i)*SIZE+c0+Math.sign(dx)*i]);
-      return line;
-    }
-    function select(end){
-      if(!end?.classList.contains('cell'))return;
-      const line=lineTo(end);if(!line.length)return;
-      document.querySelectorAll('.selected').forEach(cell=>cell.classList.remove('selected'));
-      line.forEach(cell=>cell.classList.add('selected'));selected=line;
-      if(!startedAt)startTimer();
-    }
-    board.addEventListener('pointerdown',event=>{
-      const cell=event.target.closest('.cell');if(!cell)return;
-      event.preventDefault();dragging=true;start=cell;selected=[];select(cell);
-    });
-    document.addEventListener('pointermove',event=>{if(dragging)select(document.elementFromPoint(event.clientX,event.clientY))});
-    document.addEventListener('pointerup',finish);document.addEventListener('pointercancel',finish);
-    function finish(){
-      if(!dragging)return;dragging=false;
-      const text=selected.map(cell=>cell.textContent).join(''),reverse=[...text].reverse().join('');
-      const match=words.find(word=>!found.has(word)&&(word===text||word===reverse));
-      if(match){found.add(match);$(`#word-${match}`).classList.add('done');$('#message').textContent=`Našel(a) jsi ${match}!`}
-      else if(selected.length>1)$('#message').textContent='Zkus to znovu.';
-      selected.forEach(cell=>cell.classList.remove('selected'));selected=[];start=null;update();save();
-      if(found.size===words.length)win();
-    }
-    function currentTime(){return elapsed+(startedAt?Math.floor((Date.now()-startedAt)/1000):0)}
-    function startTimer(){
-      if(timerId)return;startedAt=Date.now();
-      timerId=setInterval(()=>$('#timer').textContent=time(currentTime()),500);
-    }
-    function save(){
-      localStorage.setItem(STORAGE_KEY,JSON.stringify({words,grid,placements,found:[...found],elapsed:currentTime(),running:!!startedAt}));
-    }
-    function load(){
-      try{
-        const data=JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if(!data||!Array.isArray(data.words)||!Array.isArray(data.grid)||!data.placements)return false;
-        words=data.words;grid=data.grid;placements=data.placements;found=new Set(data.found||[]);elapsed=data.elapsed||0;
-        if(data.running&&found.size<words.length)startTimer();return true;
-      }catch{return false}
-    }
-    function win(){
-      if(won)return;won=true;
-      elapsed=currentTime();startedAt=null;clearInterval(timerId);timerId=null;
-      $('#timer').textContent=time(elapsed);$('#success').classList.add('show');
-      $('#message').textContent='Hotovo!';save();confetti();
-    }
-    function confetti(){
-      const canvas=$('#confetti'),ctx=canvas.getContext('2d');canvas.width=innerWidth;canvas.height=innerHeight;
-      const colors=['#6757e8','#ffbd59','#30b981','#ff718d','#48b8dc'];
-      const pieces=Array.from({length:120},()=>({x:random(innerWidth),y:-random(innerHeight),speed:2+Math.random()*4,size:4+random(6),color:colors[random(colors.length)]}));
-      let frame=0;
-      function draw(){
-        ctx.clearRect(0,0,canvas.width,canvas.height);
-        pieces.forEach(piece=>{piece.y+=piece.speed;ctx.fillStyle=piece.color;ctx.fillRect(piece.x,piece.y,piece.size,piece.size*1.5)});
-        if(++frame<150)requestAnimationFrame(draw);else ctx.clearRect(0,0,canvas.width,canvas.height);
-      }
-      draw();
-    }
-    function newGame(){
-      words=[...BANK].sort(()=>Math.random()-.5).slice(0,WORD_COUNT);found=new Set();elapsed=0;startedAt=null;won=false;
-      clearInterval(timerId);timerId=null;$('#timer').textContent='00:00';$('#success').classList.remove('show');$('#message').textContent='Najdi slova!';
-      createGrid();render();save();
-    }
-    $('#newGame').addEventListener('click',newGame);
-    if(load()){render();$('#timer').textContent=time(currentTime());if(found.size===words.length)win()}else newGame();
-  </script>
+  <script src="script.js"></script>
 </body>
+
 </html>
